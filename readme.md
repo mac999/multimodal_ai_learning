@@ -9,7 +9,8 @@ The tutorial emphasizes both theoretical understanding and practical implementat
 <p align="center">
 <img src='./90_doc/img1.png' height="200" /> <img src='./90_doc/img2.png' height="200" /> </br>
 <img src='./90_doc/img3.png' height="200" /> <img src='./90_doc/img4.png' height="200" /></br>
-<img src='./90_doc/img5.png' height="150" /> <img src='./5_clip/output.png' height="150" /> <img src='./6_vlm/output.png' height="150" /></br>
+<img src='./90_doc/img5.png' height="150" /> <img src='./5_clip/output.png' height="150" /> <img src='./6_vlm/output.png' height="150" /> </br>
+<img src='./6_vlm/num2.jpg' height="150" /> </br>
 <img src='./90_doc/img6.png' width="600" /> </br> <img src='./90_doc/img7.png' width="600" /></br>
 </p>
 
@@ -321,7 +322,7 @@ This module covers dense multimodal models that jointly process and understand i
 
 #### 6.2 Fine-tuning Vision-Language Models
 - Adapter-based fine-tuning for efficiency
-- Creating custom vision-language datasets
+- Creating custom vision-language datasets for OCR etc
 - Training for specific domain applications
 - Evaluation metrics for VQA tasks
 
