@@ -64,7 +64,7 @@ model.print_trainable_parameters()
 
 from transformers import TrainingArguments
 args=TrainingArguments(
-            num_train_epochs=2,
+            num_train_epochs=3,
             remove_unused_columns=False,
             per_device_train_batch_size=2,
             gradient_accumulation_steps=2,
