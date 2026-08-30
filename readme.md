@@ -757,11 +757,116 @@ This tutorial is designed for educational purposes. For questions, discussions, 
 ## Additional Resources
 
 ### Research Papers
-- Attention Is All You Need (Vaswani et al., 2017)
-- BERT: Pre-training of Deep Bidirectional Transformers (Devlin et al., 2018)
-- An Image is Worth 16x16 Words: Transformers for Image Recognition (Dosovitskiy et al., 2020)
-- Learning Transferable Visual Models From Natural Language Supervision (Radford et al., 2021) - CLIP
-- High-Resolution Image Synthesis with Latent Diffusion Models (Rombach et al., 2022) - Stable Diffusion
+
+The papers below are the ones the modules are built on. They are grouped in the
+order the curriculum covers them, so each block can be read alongside the
+matching folder.
+
+**Foundations - CNN and sequence models**
+
+| Paper | Year | Module |
+|-------|------|--------|
+| [ImageNet Classification with Deep CNNs (AlexNet)](https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks) | 2012 | `1_intro_cnn_nlp/2_cnn` |
+| [Deep Residual Learning for Image Recognition (ResNet)](https://arxiv.org/abs/1512.03385) | 2015 | `1_intro_cnn_nlp/2_cnn` |
+| [Efficient Estimation of Word Representations (Word2Vec)](https://arxiv.org/abs/1301.3781) | 2013 | `1_intro_cnn_nlp/3_nlp` |
+
+**Transformer and language models**
+
+| Paper | Year | Module |
+|-------|------|--------|
+| [Attention Is All You Need](https://arxiv.org/abs/1706.03762) | 2017 | `2_transformer` |
+| [BERT: Pre-training of Deep Bidirectional Transformers](https://arxiv.org/abs/1810.04805) | 2018 | `2_transformer` |
+| [Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer](https://arxiv.org/abs/1701.06538) | 2017 | `2_transformer` |
+| [Language Models are Few-Shot Learners (GPT-3)](https://arxiv.org/abs/2005.14165) | 2020 | `2_transformer` |
+| [Chain-of-Thought Prompting Elicits Reasoning in LLMs](https://arxiv.org/abs/2201.11903) | 2022 | `3_tr_model` |
+
+**Efficient fine-tuning**
+
+| Paper | Year | Module |
+|-------|------|--------|
+| [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685) | 2021 | `3_tr_model` |
+| [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314) | 2023 | `3_tr_model` |
+| [Direct Preference Optimization (DPO)](https://arxiv.org/abs/2305.18290) | 2023 | `2_transformer/A6` |
+| [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531) | 2015 | `2_transformer/A4` |
+
+**Vision transformers and vision-language alignment**
+
+| Paper | Year | Module |
+|-------|------|--------|
+| [An Image is Worth 16x16 Words (ViT)](https://arxiv.org/abs/2010.11929) | 2020 | `4_vit` |
+| [Learning Transferable Visual Models From Natural Language Supervision (CLIP)](https://arxiv.org/abs/2103.00020) | 2021 | `5_clip` |
+| [Sigmoid Loss for Language Image Pre-Training (SigLIP)](https://arxiv.org/abs/2303.15343) | 2023 | `5_clip` |
+
+**Vision-language models**
+
+| Paper | Year | Module |
+|-------|------|--------|
+| [Vision-Language Pre-training: Basics, Recent Advances, and Future Trends](https://arxiv.org/abs/2210.09263) | 2022 | `6_vlm` |
+| [Visual Instruction Tuning (LLaVA)](https://arxiv.org/abs/2304.08485) | 2023 | `6_vlm` |
+| [Qwen-VL: A Versatile Vision-Language Model](https://arxiv.org/abs/2308.12966) | 2023 | `6_vlm` |
+| [PaliGemma: A Versatile 3B VLM for Transfer](https://arxiv.org/abs/2407.07726) | 2024 | `6_vlm` |
+| [Florence: A New Foundation Model for Computer Vision](https://arxiv.org/abs/2111.11432) | 2021 | `6_vlm` |
+
+**Generative models**
+
+| Paper | Year | Module |
+|-------|------|--------|
+| [Auto-Encoding Variational Bayes (VAE)](https://arxiv.org/abs/1312.6114) | 2013 | `A1_vae` |
+| [Denoising Diffusion Probabilistic Models (DDPM)](https://arxiv.org/abs/2006.11239) | 2020 | `A2_sd` |
+| [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752) | 2022 | `A2_sd` |
+| [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598) | 2022 | `A2_sd` |
+
+**Where the field is heading - vision-language-action**
+
+| Paper | Year | Module |
+|-------|------|--------|
+| [OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246) | 2024 | `7_next` |
+| [SmolVLA: A Vision-Language-Action Model for Affordable Robotics](https://arxiv.org/abs/2506.01844) | 2025 | `7_next` |
+| [pi-0: A Vision-Language-Action Flow Model for General Robot Control](https://arxiv.org/abs/2410.24164) | 2024 | `7_next` |
+
+### Datasets Used in the Exercises
+
+All of these download automatically on first run, except the meter images, which
+come from the Hugging Face Hub. Sizes are given so you can plan disk space.
+
+**Vision**
+
+| Dataset | Content | Size | Used by |
+|---------|---------|------|---------|
+| [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) | 60,000 32x32 images, 10 classes | 170 MB | `4_vit/2_vit_scratch_cifar10` |
+| [Food-101](https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/) | 101,000 food photos, 101 classes | 5 GB | `4_vit/A1_vit_scratch_food` |
+| [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) | 70,000 28x28 clothing images | 30 MB | `5_clip/2_clip_fashion_mnist_scratch` |
+| [STL-10](https://cs.stanford.edu/~acoates/stl10/) | 96x96 images, 10 classes + unlabeled | 2.5 GB | `6_vlm/A1_vlm_stl10_scratch` |
+| [MNIST](http://yann.lecun.com/exdb/mnist/) | 70,000 handwritten digits | 11 MB | `A1_vae`, `A2_sd` |
+
+**Language**
+
+| Dataset | Content | Size | Used by |
+|---------|---------|------|---------|
+| [SQuAD v2](https://huggingface.co/datasets/rajpurkar/squad_v2) | 150,000+ QA pairs with unanswerable questions | 45 MB | `2_transformer`, `3_tr_model` |
+| [IMDb](https://huggingface.co/datasets/stanfordnlp/imdb) | 50,000 movie reviews for sentiment | 130 MB | `1_intro_cnn_nlp/3_nlp` |
+
+**Vision-language**
+
+| Dataset | Content | Size | Used by |
+|---------|---------|------|---------|
+| [henrik-dra/energy-meter](https://huggingface.co/datasets/henrik-dra/energy-meter) | 168 photos of electricity meters with digit labels (138 train / 30 test) | 60 MB | `6_vlm/3_vlm_ocr_paligemma` |
+
+A note on scale: the meter dataset is deliberately tiny so the OCR fine-tuning
+example finishes in minutes on a laptop GPU. It is enough to reach roughly 90%
+accuracy, but it is also the reason a larger model stops helping - see
+[Hardware Scope](#hardware-scope-built-for-8-gb-designed-to-scale) above.
+
+### Thanks
+
+This curriculum stands on work released freely by others. Thanks to the research
+teams at Google, OpenAI, Microsoft, Meta AI, Alibaba and Stability AI for
+publishing both the papers and the weights; to Hugging Face for the libraries and
+the Hub that make these models reachable in a few lines of code; to the PyTorch
+team; and to the authors and maintainers of the public datasets above, whose
+labeling effort is what makes hands-on teaching possible at all. Every model and
+dataset referenced here remains under its own license - please check each one
+before using it beyond study.
 
 ### Online Courses
 - Deep Learning Specialization - Andrew Ng
