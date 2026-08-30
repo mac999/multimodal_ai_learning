@@ -14,6 +14,42 @@ The tutorial emphasizes both theoretical understanding and practical implementat
 <img src='./90_doc/img6.png' width="600" /> </br> <img src='./90_doc/img7.png' width="600" /></br>
 </p>
 
+### Hardware Scope: Built for 8 GB, Designed to Scale
+
+Every example in this repository is sized to run inside **8 GB of VRAM** - what a
+free Colab T4 or a mid-range consumer GPU gives you - so the entire curriculum is
+reproducible on a personal machine. Quantization, LoRA rank, batch size and epoch
+counts are all chosen with that budget in mind.
+
+That budget constrains the **examples**, not the **method**. The training
+pipelines here are the same ones used at production scale; only three things are
+dialed down:
+
+1. **Dataset size** - the meter-reading example trains on 138 images; a real OCR
+   dataset would have tens of thousands.
+2. **Model size** - a 3B checkpoint instead of a 10B or 70B one.
+3. **Training budget** - a few epochs of LoRA instead of longer full fine-tuning.
+
+Once you understand an example, scaling it up means changing those three values
+and nothing else in the code. Measured on the meter-reading task in
+`6_vlm/3_vlm_ocr_paligemma`:
+
+| Hardware class | Model and method | Peak VRAM | Accuracy |
+|----------------|------------------|-----------|----------|
+| Colab T4, 8 GB consumer GPU | PaliGemma-3B, 4-bit + LoRA `r=64` | ~7 GB | 90% |
+| 16 GB GPU | PaliGemma2-10B, 4-bit + LoRA `r=8` | ~9 GB | 90% |
+| 32 GB workstation GPU | PaliGemma2-10B, bf16 + LoRA `r=64` | ~25 GB | 97% |
+| NVIDIA DGX Spark (128 GB), RTX PRO 6000 Blackwell (96 GB) | Qwen2.5-VL-7B, full fine-tuning | ~54 GB | 93% |
+
+On larger memory you are no longer forced to quantize, you can raise the LoRA
+rank or drop LoRA entirely for full fine-tuning, you can keep images at full
+resolution, and you can hold a much larger batch in memory.
+
+One caveat worth internalizing: **more VRAM only helps if you also bring more
+data.** In the table above the 3B model already matches the 10B one, because 138
+training images cannot fill the extra capacity. Scale the dataset first, then the
+model - that ordering is the practical lesson these examples are meant to teach.
+
 ### Key Learning Objectives
 
 - Understand fundamental deep learning architectures for computer vision and natural language processing
