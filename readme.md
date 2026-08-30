@@ -790,9 +790,13 @@ inside the 8 GB target the example was designed for:
 
 | Configuration | Accuracy | CER | Peak VRAM | Train time |
 |---------------|----------|-----|-----------|------------|
-| Zero-shot (no fine-tuning) | 0.0% | 1.0000 | 3.5 GiB | - |
+| Zero-shot (no fine-tuning) | 3.3% | 0.6556 | 3.5 GiB | - |
 | `r=8`, 3 epochs, `lr=2e-5` (previous) | 53.3% | 0.1317 | 5.6 GiB | 53 s |
 | `r=64`, 10 epochs, `lr=1e-4` (current) | **90.0%** | **0.0222** | **7.2 GiB** | 272 s |
+
+<p align="center">
+<img src="./6_vlm/finetune_before_after.png" width="900" />
+</p>
 
 Accuracy varies by a few samples between runs on a 30-image test split; repeated
 runs of the current configuration land between 90% and 100%. Without gradient
@@ -808,10 +812,20 @@ leading zeros:
 
 | Ground truth | Before | After |
 |--------------|--------|-------|
-| `007666.8` | `"how to read an electricity meter"` | `"007666.8"` |
-| `008347.9` | `"green text light font"` | `"008347.9"` |
-| `011903.7` | `"yellow text font"` | `"011903.7"` |
-| `007205.4` | `"file digital meter jpg"` | `"007205.4"` |
+| `9845.9` | `"how to read a meter"` | `"9845.9"` |
+| `3939.3` | `"how to read a meter"` | `"3939.3"` |
+| `008347.9` | `"11 13"` | `"008347.9"` |
+| `10082.1` | `"how to read a meter"` | `"10082.1"` |
+| `4981.3` | `"498.13"` | `"4981.3"` |
+
+The three remaining errors are all single-digit slips on hard frames, not
+failures to locate the display:
+
+| Ground truth | Prediction |
+|--------------|------------|
+| `5371.6` | `5371.61` |
+| `007666.8` | `007665.8` |
+| `1957.0` | `19570.9` |
 
 4-bit NF4 quantization was checked separately and is **not** a bottleneck for
 this task: with identical training settings, bf16 scored 50.0% at 9.6 GB versus
