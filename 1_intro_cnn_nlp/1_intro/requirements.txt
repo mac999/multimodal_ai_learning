@@ -55,6 +55,7 @@ langchain-openai
 langchain-experimental
 langgraph
 langchain-ollama 
+langchain-google-genai
 
 # Vector Databases & Search
 faiss-cpu

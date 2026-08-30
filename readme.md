@@ -419,6 +419,26 @@ pip install git+https://github.com/openai/CLIP.git
 python -c "import torch; print(f'PyTorch: {torch.__version__}'); print(f'CUDA Available: {torch.cuda.is_available()}')"
 ```
 
+#### Step 6: Accept the licenses for gated models
+
+Two models used in this tutorial are gated on Hugging Face. A token alone is not
+enough - you must open each model page while signed in and accept its license,
+otherwise the download fails with a 401 Gated error.
+
+| Model | Used by |
+|-------|---------|
+| [google/paligemma-3b-pt-224](https://huggingface.co/google/paligemma-3b-pt-224) | `6_vlm/3_vlm_ocr_paligemma` |
+| [google/gemma-2b-it](https://huggingface.co/google/gemma-2b-it) | `3_tr_model/A1_finetune_model_cot_train.py` |
+
+Then log in so the token is available to the scripts:
+
+```bash
+hf auth login
+```
+
+Every other checkpoint in this repository (Phi-3, Qwen2-VL, GLM-4.1V, ViT,
+Stable Diffusion, gemma-4) is public and downloads without a token.
+
 ### Key Dependencies
 
 The tutorial uses the following major frameworks and libraries:
