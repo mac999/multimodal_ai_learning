@@ -1,3 +1,4 @@
+import math
 import os
 os.environ["WANDB_DISABLED"] = "true"
 
@@ -112,6 +113,8 @@ training_args = SFTConfig(
     logging_strategy="steps",       # 옵션은 "no", "epoch", "steps"
     logging_steps=10,               # 10 스텝마다 progress bar에 loss 출력
     save_strategy="no",             # 옵션은 "no", "epoch", "steps"
+    eval_strategy="epoch",
+    per_device_eval_batch_size=6,
     report_to="none",               # WandB 등 외부 툴 연동 시 "wandb"로 설정
     dataloader_pin_memory=False,    # Windows에서 안정성 위해 False로 설정. 가속 옵션.
     seed=42,                        
@@ -130,6 +133,10 @@ trainer = SFTTrainer(
 
 print("Starting training...")
 trainer.train()
+
+eval_metrics = trainer.evaluate()
+eval_metrics["perplexity"] = float(math.exp(eval_metrics["eval_loss"]))
+trainer.log_metrics("eval", eval_metrics)
 
 # 8. 파인튜닝 결과 모델(Adapter) 저장
 print(f"Saving finetuned model to {SAVE_DIR}...")
