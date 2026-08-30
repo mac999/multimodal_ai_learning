@@ -49,7 +49,9 @@ bnb_config = BitsAndBytesConfig(
 
 target_suffix = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
 lora_config = LoraConfig(
-    r=8,
+    r=64,
+    lora_alpha=128,
+    lora_dropout=0.05,
     target_modules=None,
     task_type="CAUSAL_LM",
 )
@@ -68,19 +70,22 @@ model.print_trainable_parameters()
 
 from transformers import TrainingArguments
 args=TrainingArguments(
-            num_train_epochs=3,
+            num_train_epochs=10,
             remove_unused_columns=False,
             per_device_train_batch_size=2,
             gradient_accumulation_steps=2,
-            warmup_steps=2,
-            learning_rate=2e-5,
+            warmup_steps=10,
+            lr_scheduler_type="cosine",
+            learning_rate=1e-4,
             weight_decay=1e-6,
             adam_beta2=0.999,
             logging_steps=10,
             optim="adamw_torch",
             save_strategy="epoch",
             eval_strategy="epoch",
-            per_device_eval_batch_size=2,
+            per_device_eval_batch_size=1,
+            prediction_loss_only=True,
+            gradient_checkpointing=True,
             seed=42,
             push_to_hub=False,
             save_total_limit=1,

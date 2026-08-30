@@ -42,6 +42,7 @@ This tutorial is designed for developers, researchers, and students with basic P
 6. Vision-Language Models
 7. Next Steps and Advanced Topics like VAE, Stable Diffusion etc.
 8. References
+9. Version History
 
 ## Project Structure
 
@@ -756,7 +757,7 @@ This tutorial builds upon the work of countless researchers and engineers in the
 
 ---
 
-## Update History
+## Version History
 
 This curriculum is actively maintained to incorporate latest developments in multimodal AI. Check back regularly for updates to:
 - New model architectures
@@ -764,6 +765,69 @@ This curriculum is actively maintained to incorporate latest developments in mul
 - Additional datasets and tasks
 - Performance optimizations
 - Bug fixes and clarifications
+
+### v1.1 - VLM OCR and fine-tuning example corrections
+
+Verified on the `henrik-dra/energy-meter` dataset (138 train / 30 test) with
+`google/paligemma-3b-pt-224`. Each change below was measured, not assumed.
+
+**`6_vlm/3_vlm_ocr_paligemma.py` / `.ipynb`** - PaliGemma OCR fine-tuning
+
+| Area | Before | After |
+|------|--------|-------|
+| Checkpointing | `save_steps=138` never fired, because the run has only 105 optimizer steps (138 samples / batch 2 / grad accum 2 x 3 epochs). No adapter was written to disk. | `save_strategy="epoch"` plus an explicit `trainer.save_model()`, so the LoRA adapter is stored under `paligemma_meter/final`. |
+| Evaluation | `eval_dataset` was passed to `Trainer` but `eval_strategy` defaults to `"no"`, so evaluation never ran and no metric existed. | `eval_strategy="epoch"` and an `evaluate_meter_accuracy()` helper reporting exact-match accuracy and character error rate (CER). |
+| LoRA scope | `target_modules` was given as bare names, so LoRA was also injected into the SigLIP vision tower (`q_proj`, `k_proj`, `v_proj`) and 162 vision parameters were trained despite the explicit freeze. | `target_modules` is resolved against the loaded model and restricted to the language tower, so the freeze holds. |
+| Quantization config | `bnb_4bit_compute_type` is not a valid `BitsAndBytesConfig` argument and was silently ignored. | Renamed to `bnb_4bit_compute_dtype`. |
+| Inference decoding | The response was sliced by `len(question)` on the decoded string, which does not align once special tokens are removed. | The prompt is stripped by token count before decoding. |
+| Reproducibility | No seed. | `seed=42`. |
+| Misc | `builtins.np = np` injected numpy into global builtins. | Removed. |
+
+**Training hyperparameters.** The original settings (`r=8`, 3 epochs, `lr=2e-5`)
+left the model badly undertrained. Raising the LoRA rank and the epoch count,
+with gradient checkpointing to hold the activation memory down, keeps the run
+inside the 8 GB target the example was designed for:
+
+| Configuration | Accuracy | CER | Peak VRAM | Train time |
+|---------------|----------|-----|-----------|------------|
+| Zero-shot (no fine-tuning) | 0.0% | 1.0000 | 3.5 GiB | - |
+| `r=8`, 3 epochs, `lr=2e-5` (previous) | 53.3% | 0.1317 | 5.6 GiB | 53 s |
+| `r=64`, 10 epochs, `lr=1e-4` (current) | **90.0%** | **0.0222** | **7.2 GiB** | 272 s |
+
+Accuracy varies by a few samples between runs on a 30-image test split; repeated
+runs of the current configuration land between 90% and 100%. Without gradient
+checkpointing the same settings peak at 10.1 GiB and no longer fit in 8 GB, so
+`gradient_checkpointing=True` was added along with `prediction_loss_only=True`,
+which stops the `Trainer` from accumulating evaluation logits over a
+257k-token vocabulary.
+
+Before fine-tuning, `paligemma-3b-pt-224` does not read the meter at all - it
+emits generic alt-text such as `"image"`, `"green text font technology"` or
+`"how to read a meter"`. After fine-tuning it returns the digits, including
+leading zeros:
+
+| Ground truth | Before | After |
+|--------------|--------|-------|
+| `007666.8` | `"how to read an electricity meter"` | `"007666.8"` |
+| `008347.9` | `"green text light font"` | `"008347.9"` |
+| `011903.7` | `"yellow text font"` | `"011903.7"` |
+| `007205.4` | `"file digital meter jpg"` | `"007205.4"` |
+
+4-bit NF4 quantization was checked separately and is **not** a bottleneck for
+this task: with identical training settings, bf16 scored 50.0% at 9.6 GB versus
+53.3% at 6.0 GB for 4-bit. Keeping 4-bit is what allows the example to stay
+inside the 8 GB target.
+
+**`3_tr_model/2_finetune_phi.py` / `.ipynb`** - Phi-3 LoRA fine-tuning
+
+`eval_dataset` was supplied without `eval_strategy`, so validation never ran.
+Added `eval_strategy="epoch"` and a post-training `trainer.evaluate()` call that
+reports evaluation loss together with perplexity.
+
+**`1_intro_cnn_nlp/3_nlp/7_finetune_bert.ipynb`, `8_finetune_bert.ipynb`** - BERT fine-tuning
+
+The fine-tuned model was discarded when the notebook finished. Added
+`trainer.save_model()` and `tokenizer.save_pretrained()` so the result persists.
 
 ---
 
