@@ -930,13 +930,24 @@ matching folder.
 | [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752) | 2022 | `A2_sd` |
 | [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598) | 2022 | `A2_sd` |
 
-**Where the field is heading - vision-language-action**
+**Where the field is heading - vision-language-action and world models**
 
 | Paper | Year | Module |
 |-------|------|--------|
 | [OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246) | 2024 | `7_next` |
 | [SmolVLA: A Vision-Language-Action Model for Affordable Robotics](https://arxiv.org/abs/2506.01844) | 2025 | `7_next` |
 | [pi-0: A Vision-Language-Action Flow Model for General Robot Control](https://arxiv.org/abs/2410.24164) | 2024 | `7_next` |
+| [FAST: Efficient Action Tokenization for Vision-Language-Action Models](https://arxiv.org/abs/2501.09747) | 2025 | `7_next` |
+| [pi-0.7: a Steerable Model with Emergent Capabilities](https://www.pi.website/blog/pi07) - Physical Intelligence | 2026 | `7_next` |
+| [GR00T N1: An Open Foundation Model for Generalist Humanoid Robots](https://d1qx31qr3h6wln.cloudfront.net/publications/GR00T_1_Whitepaper.pdf) - NVIDIA | 2025 | `7_next` |
+| [Gemini Robotics: Bringing AI into the Physical World](https://arxiv.org/abs/2503.20020) - Google DeepMind | 2025 | `7_next` |
+| [World Simulation with Video Foundation Models for Physical AI](https://arxiv.org/abs/2511.00062) - NVIDIA | 2025 | `7_next` |
+| [Fei-Fei Li's World Labs speeds up the world model race with Marble](https://techcrunch.com/2025/11/12/fei-fei-lis-world-labs-speeds-up-the-world-model-race-with-marble-its-first-commercial-product/) - TechCrunch | 2025 | `7_next` |
+
+These last entries are not implemented in the exercises. They are the direction
+the SOTA section of the course points to: once a model can read an image and
+follow an instruction, the next step is acting in the physical world and
+simulating it.
 
 ### Datasets Used in the Exercises
 
